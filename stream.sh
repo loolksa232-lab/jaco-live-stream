@@ -1,4 +1,8 @@
 #!/bin/bash
+set -u
+
+: "${INPUT_STREAM:?INPUT_STREAM is required}"
+: "${RTMP_URL:?RTMP_URL is required}"
 
 while true; do
   ffmpeg -nostdin -fflags +genpts -re -i "$INPUT_STREAM" \
